@@ -45,3 +45,10 @@ Thumbs.db
 
 # Env
 .env
+
+# Mastra
+.mastra
+*.db
+*.db-*
+*.duckdb
+*.duckdb.wal
