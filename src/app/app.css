@@ -1,0 +1,47 @@
+/*.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d4d4d8;
+  border-radius: 0.5rem;
+}
+
+.message.user {
+  background: #f4f4f5;
+}
+
+.text {
+  margin: 0;
+  white-space: pre-wrap;
+}*/
+
+.tool pre {
+  overflow-x: auto;
+  margin: 0.5rem 0 0;
+}
+
+/*.error {
+  color: #b91c1c;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+button {
+  align-self: flex-start;
+  padding: 0.5rem 1rem;
+  background: red;
+}*/
