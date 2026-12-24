@@ -1,4 +1,4 @@
-import { FrontendToolConfig } from '@copilotkit/angular';
+import { FrontendToolConfig, RegisterComponentConfig } from '@copilotkit/angular';
 
 // Code from Manfred Steyer workshop
 
@@ -33,4 +33,22 @@ export function createFrontendTool<Args extends Record<string, unknown>>(
   return tool;
 }
 
+/**
+ * Enrich the component tool definition with the terminal hint definition
+ * @param component
+ */
+export function createComponentTool<Args extends Record<string, unknown>>(
+  component: RegisterComponentConfig<Args>,
+): RegisterComponentConfig<Args> {
+  if (component.followUp === false) {
+    return {
+      ...component,
+      description: withTerminalHint(component.description),
+    };
+  }
+  return component;
+}
+
 //#endregion
+
+
