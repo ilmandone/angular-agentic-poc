@@ -1,0 +1,19 @@
+
+<div class="mt-2 m-auto bg-grey-100 w-[80svw]">
+  <h2 class="px-3 py-2 bg-gray-200 rounded font-semibold text-lg uppercase">
+    Simple chat with with a forecast weather service
+  </h2>
+  <div class="p-6 border-b-2">
+    @for (message of store().messages(); track message.id) {
+      <p><b>{{ message.role }}</b>: {{ message.content }}</p>
+    }
+    @if (store().isRunning()) {
+      <p>thinking ...</p>
+    }
+  </div>
+
+  <input class="mt-2 px-3 py-4 w-full bg-gray-50 rounded " [(ngModel)]="text" (keyup.enter)="send()" />
+</div>
+
+
+
