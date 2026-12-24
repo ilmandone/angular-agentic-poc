@@ -17,10 +17,9 @@
           <p>{{message.role}} - {{ message.content }}</p>
         }
       }
-<!--      <p><b>{{ message.role }}</b>: {{ message.content }}</p>-->
     }
     @if (store().isRunning()) {
-      <p>thinking ...</p>
+      <p class="py-3 text-xs uppercase">thinking ...</p>
     }
   </div>
 
