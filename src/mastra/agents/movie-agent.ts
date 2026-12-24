@@ -1,6 +1,7 @@
 import { Agent } from '@mastra/core/agent';
 import { movieTool } from '../tools/movie-tool';
 import { Memory } from '@mastra/memory';
+import { model } from '../config';
 
 export const movieAgent = new Agent({
   id: 'movie-agent',
@@ -17,7 +18,7 @@ export const movieAgent = new Agent({
 
     Use the movieTool to fetch movie data
   `,
-  model: 'openai/gpt-5.6-luna',
+  model,
   tools: { movieTool },
   memory: new Memory()
 })

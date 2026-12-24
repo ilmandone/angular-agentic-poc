@@ -1,0 +1,13 @@
+Powershell simple command to test weatherAgent server router with ag-ui streaming
+
+curl.exe -N http://localhost:3001/ag-ui/weatherAgent `
+  -H "Content-Type: application/json" `
+  -d '{
+    "threadId": "thread-1",
+    "runId": "run-1",
+    "messages": [{ "id": "msg-1", "role": "user", "content": "Ciao, chi sei?" }],
+    "tools": [],
+    "context": [],
+    "state": {},
+    "forwardedProps": {}
+  }'

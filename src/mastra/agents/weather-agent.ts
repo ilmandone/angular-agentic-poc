@@ -2,8 +2,11 @@ import { Agent } from '@mastra/core/agent';
 import { Memory } from '@mastra/memory';
 import { weatherTool } from '../tools/weather-tool';
 
+// Exported for the weather-ag-ui-route
+export const WEATHER_AGENT_ID = 'weatherAgent'; // This key must be match the agent const
+
 export const weatherAgent = new Agent({
-  id: 'weather-agent',
+  id: WEATHER_AGENT_ID,
   name: 'Weather Agent',
   instructions: `You are a helpful weather assistant that provides accurate weather information and can help planning activities based on the weather.
 
