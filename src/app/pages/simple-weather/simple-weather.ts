@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CopilotKit } from '@copilotkit/angular';
 import { randomUUID } from '@ag-ui/client';
-import { injectWeatherAgentStore } from '../../shared/init-agent-store';
+import { injectWeatherAgentStore } from '../agents/init-weather-agent-store';
 import { form, FormField } from '@angular/forms/signals';
 
 @Component({
