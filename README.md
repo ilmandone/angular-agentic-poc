@@ -57,3 +57,9 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Todo:
+Creare un weather component per visualizzare all'interno della chat una card con le informazioni del meteo.
+Registrare il component con il createTool e aggiungerlo alla definzione dell'agente nella rotta .
+
+Guardare il progetto del workshop per controllare il giro

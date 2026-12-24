@@ -1,7 +1,8 @@
-import { CopilotKit, injectAgentStore } from '@copilotkit/angular';
+import { CopilotKit, injectAgentStore, registerComponent } from '@copilotkit/angular';
 import { inject } from '@angular/core';
 import { HttpAgent, randomUUID } from '@ag-ui/client';
 import { attachSentFilter, developerMessagesAsUser } from '../../shared/agent-middleware';
+import { createComponentTool } from '../../shared/tool-definition';
 
 const AGENT_ID = 'weatherAgent'
 const AGENT_URL = 'http://localhost:3001/ag-ui/weatherAgent'
@@ -20,6 +21,14 @@ export function injectWeatherAgentStore() {
 
   // Prevent copilotkit to send the whole catalog in each request.
   attachSentFilter(httpAgent);
+
+  // Register component
+  /*registerComponent({
+    component: createComponentTool({
+
+    }),
+    agentId: AGENT_ID
+  })*/
 
   copilotKit.updateRuntime({
     selfManagedAgents: {
