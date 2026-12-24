@@ -1,18 +1,33 @@
 
-<div class="mt-2 m-auto bg-grey-100 w-[80svw]">
-  <h2 class="px-3 py-2 bg-gray-200 rounded font-semibold text-lg uppercase">
+<div class="mt-4 m-auto bg-grey-100 w-[80svw]">
+  <h2 class="p-4 bg-gray-200 rounded font-semibold text-lg uppercase">
     Simple chat with with a forecast weather service
   </h2>
-  <div class="p-6 border-b-2">
+  <div class="p-6 min-h-[20svh]">
     @for (message of store().messages(); track message.id) {
-      <p><b>{{ message.role }}</b>: {{ message.content }}</p>
+      @switch (message.role) {
+
+        @case('user') {
+          <p class="mt-2 py-1 border-t border-t-taupe-200 text-neutral-500">{{ message.content }}</p>
+        }
+        @case('assistant') {
+          <p class="pt-1 pb-3 font-semibold">{{ message.content }}</p>
+        }
+        @default () {
+          <p>{{message.role}} - {{ message.content }}</p>
+        }
+      }
+<!--      <p><b>{{ message.role }}</b>: {{ message.content }}</p>-->
     }
     @if (store().isRunning()) {
       <p>thinking ...</p>
     }
   </div>
 
-  <input class="mt-2 px-3 py-4 w-full bg-gray-50 rounded " [(ngModel)]="text" (keyup.enter)="send()" />
+  <input [class]="`
+    p-4 w-full bg-gray-50 border-t border-t-neutral-400 rounded-b-lg
+    focus:bg-green-200 focus:outline-hidden focus:border-t-green-400
+  `" placeholder="Ask for weather forecast" [formField]="chatForm.text" (keyup.enter)="send()" />
 </div>
 
 
