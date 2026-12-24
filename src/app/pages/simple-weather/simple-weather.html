@@ -1,24 +1,39 @@
-
 <div class="mt-4 m-auto bg-grey-100 w-[80svw]">
   <h2 class="p-4 bg-gray-200 rounded font-semibold text-lg uppercase">
     Simple chat with with a forecast weather service
   </h2>
   <div class="p-6 min-h-[20svh]">
-    @for (message of store().messages(); track message.id) {
-      @switch (message.role) {
+    @for (message of viewMessages(); track message.id) {
+      <!-- If message has text let's display it as simple chat item-->
+      @if (message.text) {
+        @switch (message.variant) {
 
-        @case('user') {
-          <p class="mt-2 py-1 border-t border-t-taupe-200 text-neutral-500">{{ message.content }}</p>
-        }
-        @case('assistant') {
-          <p class="pt-1 pb-3 font-semibold">{{ message.content }}</p>
-        }
-        @default () {
-          <p>{{message.role}} - {{ message.content }}</p>
+          @case ('user') {
+            <p class="mt-2 py-1 border-t border-t-taupe-200 text-neutral-500">{{ message.text }}</p>
+          }
+          @case ('assistant') {
+            <p class="pt-1 pb-3 font-semibold">{{ message.text }}</p>
+          }
+          @default () {
+            <p>{{ message.variant }} - {{ message.text }}</p>
+          }
         }
       }
+
+      <!-- If message has toolcalls let's display them-->
+      @if(message.toolCalls) {
+        @for(call of message.toolCalls; track call.id) {
+          <copilot-render-tool-calls
+          [message]="call.message"
+          [messages]="messages()"
+          [agentId]="agentId()"
+          [isLoading]="isRunning()"
+        />
+        }
+
+      }
     }
-    @if (store().isRunning()) {
+    @if (isRunning()) {
       <p class="py-3 text-xs uppercase">thinking ...</p>
     }
   </div>
