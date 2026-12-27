@@ -1,7 +1,8 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input, Signal } from '@angular/core';
 import { z } from 'zod';
 import { createComponentTool } from '../../shared/tool-definition';
 import { AngularToolCall, ToolRenderer } from '@copilotkit/angular';
+import { LucideDroplets, LucideWind } from '@lucide/angular';
 
 /**
  * tool - {"temperature":8,"feelsLike":5.4,"humidity":65,"windSpeed":5,"windGust":16.6,"conditions":"Overcast","location":"Bologna"}
@@ -19,17 +20,46 @@ const weatherWidgetSchema = z.object({
   windGust: z.number(),
 });
 
+const bgStatusToColorMap = new Map<BgStatus, string>([
+  ['neutral', 'bg-neutral-100'],
+  ['cold', 'bg-blue-100'],
+  ['hot', 'bg-red-100'],
+  ['warm', 'bg-orange-100'],
+]);
+
 type WeatherWidgetArgs = z.infer<typeof weatherWidgetSchema>;
+type BgStatus = 'hot' | 'warm' | 'neutral' | 'cold';
 
 @Component({
-  imports: [],
+  imports: [LucideWind, LucideDroplets],
   selector: 'app-weather-widget',
   templateUrl: './weather-widget.html',
 })
 export class WeatherWidget implements ToolRenderer<WeatherWidgetArgs> {
+  // Inputs
   readonly toolCall = input.required<AngularToolCall<WeatherWidgetArgs>>();
+
+  protected args = computed(() => this.toolCall().args);
+  protected bgColorClass: Signal<string | undefined> = computed(() => {
+    const args = this.toolCall().args;
+    if (!args.temperature) return 'neutral';
+
+    const bgStatus =
+      args.temperature > 30
+        ? 'hot'
+        : args.temperature > 12
+          ? 'warm'
+          : args.temperature > 0
+            ? 'neutral'
+            : 'cold';
+
+    return bgStatusToColorMap.get(bgStatus);
+  });
 }
 
+/**
+ * Component tool
+ */
 export const weatherWidget = createComponentTool({
   name: 'weatherWidget',
   description: `

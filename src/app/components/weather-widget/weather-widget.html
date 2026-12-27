@@ -1,1 +1,28 @@
-<p>weather-card works!</p>
+@let args_ = args();
+
+<div [class]="`
+  py-3 px-4 rounded
+  ${bgColorClass()}
+  `
+">
+  <p class="font-semibold">{{ args_.location }}</p>
+
+  <div class="flex items-baseline gap-x-4 mt-2">
+    <p class="font-light text-5xl">{{ args_.temperature }} °C</p>
+    <p class="text-sm">feels like: <span class="font-semibold">{{ args_.feelsLike }} °C</span></p>
+
+  </div>
+  <div class="flex items-end gap-x-6">
+    <div class="flex items-end mt-4 gap-x-2">
+      <svg lucideWind></svg>
+      <span>{{ args_.windSpeed }}</span>
+    </div>
+    <div class="flex items-end mt-4 gap-x-2">
+      <svg lucideDroplets></svg>
+      <span>{{ args_.humidity }}%</span>
+    </div>
+    <p class="font-semibold">{{ args_.condition}}</p>
+  </div>
+
+</div>
+
