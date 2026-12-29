@@ -1,8 +1,10 @@
-import { CopilotKit, injectAgentStore, registerComponent } from '@copilotkit/angular';
+import { CopilotKit, injectAgentStore, registerComponent, registerFrontendTool } from '@copilotkit/angular';
 import { inject } from '@angular/core';
 import { HttpAgent, randomUUID } from '@ag-ui/client';
 import { attachSentFilter, developerMessagesAsUser } from '../shared/agent-middleware';
 import { weatherWidget } from '../components/weather-widget/weather-widget';
+import { displayFullWeatherInfo } from '../tools/weather-state';
+
 
 const AGENT_ID = 'weatherAgent';
 const AGENT_URL = 'http://localhost:3001/ag-ui/weatherAgent';
@@ -27,6 +29,13 @@ export function injectWeatherAgentStore() {
     ...weatherWidget,
     agentId: AGENT_ID,
   });
+
+  registerFrontendTool({
+    ...displayFullWeatherInfo,
+    agentId: AGENT_ID,
+  });
+
+
 
   copilotKit.updateRuntime({
     selfManagedAgents: {
