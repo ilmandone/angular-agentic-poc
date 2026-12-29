@@ -1,24 +1,8 @@
 import { Component, computed, input, Signal } from '@angular/core';
-import { z } from 'zod';
 import { createComponentTool } from '../../shared/tool-definition';
 import { AngularToolCall, ToolRenderer } from '@copilotkit/angular';
 import { LucideDroplets, LucideWind } from '@lucide/angular';
-
-/**
- * tool - {"temperature":8,"feelsLike":5.4,"humidity":65,"windSpeed":5,"windGust":16.6,"conditions":"Overcast","location":"Bologna"}
- *
- * A Bologna il cielo è coperto e ci sono **8 °C**, con una temperatura percepita di **5,4 °C**. L’umidità è al **65%** e il vento soffia a **5 km/h**, con raffiche fino a **16,6 km/h**. Non sono disponibili dati sulle precipitazioni.
- */
-
-const weatherWidgetSchema = z.object({
-  temperature: z.number(),
-  feelsLike: z.number().describe('perceived temperature'),
-  humidity: z.number(),
-  condition: z.string().describe('sky condition'),
-  location: z.string().describe('weather forecast location name'),
-  windSpeed: z.number(),
-  windGust: z.number(),
-});
+import { WeatherArgs, weatherSchema } from '../../schema/weather.schema';
 
 const bgStatusToColorMap = new Map<BgStatus, string>([
   ['neutral', 'bg-neutral-100'],
@@ -27,7 +11,6 @@ const bgStatusToColorMap = new Map<BgStatus, string>([
   ['warm', 'bg-orange-100'],
 ]);
 
-type WeatherWidgetArgs = z.infer<typeof weatherWidgetSchema>;
 type BgStatus = 'hot' | 'warm' | 'neutral' | 'cold';
 
 @Component({
@@ -35,9 +18,9 @@ type BgStatus = 'hot' | 'warm' | 'neutral' | 'cold';
   selector: 'app-weather-widget',
   templateUrl: './weather-widget.html',
 })
-export class WeatherWidget implements ToolRenderer<WeatherWidgetArgs> {
+export class WeatherWidget implements ToolRenderer<WeatherArgs> {
   // Inputs
-  readonly toolCall = input.required<AngularToolCall<WeatherWidgetArgs>>();
+  readonly toolCall = input.required<AngularToolCall<WeatherArgs>>();
 
   protected args = computed(() => this.toolCall().args);
   protected bgColorClass: Signal<string | undefined> = computed(() => {
@@ -67,7 +50,7 @@ export const weatherWidget = createComponentTool({
     Call this after a user requirest, all the time that you need to display weather information
     related to a location.
   `,
-  parameters: weatherWidgetSchema,
+  parameters: weatherSchema,
   component: WeatherWidget,
   followUp: false,
 });
