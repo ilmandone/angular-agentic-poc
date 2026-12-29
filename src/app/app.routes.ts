@@ -10,8 +10,16 @@ export const routes: Routes = [
     },
   },
   {
+    path: 'full-weather',
+    loadComponent: () =>
+      import('./pages/full-weather/full-weather').then((r) => r.FullWeather),
+    data: {
+      label: 'Full weather',
+    },
+  },
+  {
     path: '',
     redirectTo: '/simple-weather',
-    pathMatch:'full'
-  }
+    pathMatch: 'full',
+  },
 ];
