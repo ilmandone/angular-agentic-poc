@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { hasWeatherState, haveWeatherStateGuard } from './guards/have-weather-state-guard';
 
 export const routes: Routes = [
   {
@@ -11,11 +12,12 @@ export const routes: Routes = [
   },
   {
     path: 'full-weather',
-    loadComponent: () =>
-      import('./pages/full-weather/full-weather').then((r) => r.FullWeather),
+    loadComponent: () => import('./pages/full-weather/full-weather').then((r) => r.FullWeather),
     data: {
       label: 'Full weather',
+      enabled: hasWeatherState
     },
+    canActivate: [haveWeatherStateGuard],
   },
   {
     path: '',

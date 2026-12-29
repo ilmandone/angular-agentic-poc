@@ -8,7 +8,10 @@
             hover:bg-pink-500 hover:text-stone-50
             active:bg-pink-700
           `"
-          [routerLink]="navItem.path"
+          [class.opacity-50]="!navItem.enabled()"
+          [class.pointer-events-none]="!navItem.enabled()"
+          [attr.aria-disabled]="!navItem.enabled() || null"
+          [routerLink]="navItem.enabled() ? navItem.path : null"
           [routerLinkActive]="'bg-pink-300 font-bold'"
         >{{navItem.label.trim()}}</a>
       }
